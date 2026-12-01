@@ -1,32 +1,12 @@
-import { createSignal, onMount, onCleanup, lazy, Suspense } from "solid-js";
-import "./App.css";
+import { Suspense, lazy } from "solid-js";
+import "./styles/app.css";
 
-const Config = lazy(() => import("./Config"));
-const Overlay = lazy(() => import("./Overlay"));
+const Editor = lazy(() => import("./editor/Editor"));
+const Overlay = lazy(() => import("./overlay/Overlay"));
 
-function App() {
-  const [route, setRoute] = createSignal(window.location.hash);
+const isOverlay = window.location.hash.startsWith("#/overlay");
+if (isOverlay) document.documentElement.classList.add("is-overlay");
 
-  onMount(() => {
-    const onHashChange = () => {
-      setRoute(window.location.hash);
-      if (window.location.hash === "#/overlay") {
-        document.body.classList.add("is-overlay");
-      } else {
-        document.body.classList.remove("is-overlay");
-      }
-    };
-
-    onHashChange();
-    window.addEventListener("hashchange", onHashChange);
-    onCleanup(() => window.removeEventListener("hashchange", onHashChange));
-  });
-
-  return (
-    <Suspense fallback={<div class="loading">Loading...</div>}>
-      {route() === "#/overlay" ? <Overlay /> : <Config />}
-    </Suspense>
-  );
+export default function App() {
+  return <Suspense>{isOverlay ? <Overlay /> : <Editor />}</Suspense>;
 }
-
-export default App;
