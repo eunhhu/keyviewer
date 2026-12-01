@@ -1924,7 +1924,7 @@ dependencies = [
 
 [[package]]
 name = "keyviewer"
-version = "1.0.0"
+version = "1.0.2"
 dependencies = [
  "rdev",
  "serde",
@@ -1932,6 +1932,7 @@ dependencies = [
  "tauri",
  "tauri-build",
  "tauri-plugin-opener",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
