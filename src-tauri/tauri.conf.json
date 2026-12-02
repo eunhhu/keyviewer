@@ -13,9 +13,11 @@
     "macOSPrivateApi": true,
     "windows": [
       {
-        "title": "keyviewer",
+        "title": "KeyViewer",
         "width": 1200,
-        "height": 800
+        "height": 800,
+        "minWidth": 900,
+        "minHeight": 560
       }
     ],
     "security": {
@@ -31,6 +33,14 @@
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
-    ]
+    ],
+    "publisher": "eunhhu",
+    "category": "Utility",
+    "shortDescription": "Keystroke overlay with rain and press effects",
+    "longDescription": "KeyViewer shows your key presses on screen with rain lanes, press effects and a visual, Figma-style editor. Built for rhythm-game players and streamers.",
+    "macOS": {
+      "signingIdentity": "-",
+      "minimumSystemVersion": "10.15"
+    }
   }
 }
