@@ -11,7 +11,8 @@ import { useEditor } from "./context";
 // ───────────────────────── profile menu ─────────────────────────
 
 function ProfileMenu() {
-  const { store, toast } = useEditor();
+  const ed = useEditor();
+  const { store, toast } = ed;
   const [open, setOpen] = createSignal(false);
   const [renaming, setRenaming] = createSignal(false);
   const [io, setIo] = createSignal(false);
@@ -106,6 +107,14 @@ function ProfileMenu() {
             `${t("language")}: ${lang() === "ko" ? "한국어" : "English"}`,
             () => store.setSettings("lang", lang() === "ko" ? "en" : "ko"),
             { right: lang() === "ko" ? "EN" : "KO" }
+          )}
+          {item(
+            t("checkUpdates"),
+            () => {
+              ed.checkUpdates();
+              setOpen(false);
+            },
+            { right: ed.version() ? `v${ed.version()}` : undefined }
           )}
           <Show when={store.data.profiles.length > 1}>
             <div class="menu-sep" />

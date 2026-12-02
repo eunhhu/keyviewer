@@ -34,6 +34,7 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
+    "createUpdaterArtifacts": true,
     "publisher": "eunhhu",
     "category": "Utility",
     "shortDescription": "Keystroke overlay with rain and press effects",
@@ -41,6 +42,17 @@
     "macOS": {
       "signingIdentity": "-",
       "minimumSystemVersion": "10.15"
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEI4NzJCNDc4N0VEQTQ1OEYKUldTUFJkcCtlTFJ5dUc5MU5RTzhINStjdGRNZUlpU2NYaTdPUEdac2NkTjVVSmYzTGZITkFDbEwK",
+      "endpoints": [
+        "https://github.com/eunhhu/keyviewer/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
     }
   }
 }

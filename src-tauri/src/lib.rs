@@ -13,7 +13,7 @@ fn input_pressed(state: State<'_, Arc<InputState>>) -> Vec<String> {
     state.pressed_codes()
 }
 
-/// Debug info about the input back-end (hook call counters on Windows).
+/// Debug info about the input back-end (Raw Input counters on Windows).
 #[tauri::command]
 fn input_diagnostics() -> String {
     input::diagnostics()
@@ -23,6 +23,8 @@ fn input_diagnostics() -> String {
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .plugin(tauri_plugin_process::init())
         .setup(|app| {
             let state = Arc::new(InputState::default());
             app.manage(state.clone());
@@ -53,4 +55,21 @@ pub fn run() {
         ])
         .run(tauri::generate_context!())
         .expect("error while running KeyViewer");
+}
+
+#[cfg(test)]
+mod tests {
+    /// The updater plugin reads this at start-up; a bad value would crash the app on launch.
+    #[test]
+    fn updater_config_is_valid() {
+        let conf: serde_json::Value = serde_json::from_str(include_str!("../tauri.conf.json")).unwrap();
+        let updater: tauri_plugin_updater::Config =
+            serde_json::from_value(conf["plugins"]["updater"].clone()).expect("plugins.updater must parse");
+        assert!(!updater.pubkey.trim().is_empty(), "updater pubkey missing");
+        assert!(
+            updater.endpoints.iter().all(|u| u.scheme() == "https"),
+            "updater endpoints must be https"
+        );
+        assert_eq!(conf["bundle"]["createUpdaterArtifacts"], true);
+    }
 }

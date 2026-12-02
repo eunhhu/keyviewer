@@ -1891,3 +1891,37 @@ html.is-overlay body {
 .autolayout .seg-btn {
   flex: 1;
 }
+
+/* ── update notice ── */
+.update-pill {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+.update-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 3px rgba(13, 153, 255, 0.25);
+}
+.update-pill .btn {
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+}
+.update-progress {
+  padding-right: 8px;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}

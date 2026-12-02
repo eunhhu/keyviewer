@@ -211,6 +211,14 @@ const ko = {
   alignCenter: "가운데",
   alignEnd: "뒤쪽",
   groupMoveHint: "선택한 키를 한꺼번에 옮겨요",
+  checkUpdates: "업데이트 확인",
+  upToDate: "최신 버전이에요",
+  updateCheckFailed: "업데이트를 확인하지 못했어요",
+  updateAvailable: "새 버전 v{v}",
+  updateNow: "지금 업데이트",
+  updating: "업데이트 중…",
+  updateFailed: "업데이트에 실패했어요. 잠시 후 다시 시도해요",
+  later: "나중에",
   editHint: "Alt+드래그 복제 · Ctrl 누르고 드래그하면 스냅 끔",
 };
 
@@ -428,6 +436,14 @@ const en: Dict = {
   alignCenter: "Centre",
   alignEnd: "End",
   groupMoveHint: "Moves all selected keys together",
+  checkUpdates: "Check for updates",
+  upToDate: "You're on the latest version",
+  updateCheckFailed: "Couldn't check for updates",
+  updateAvailable: "New version v{v}",
+  updateNow: "Update now",
+  updating: "Updating…",
+  updateFailed: "Update failed. Try again in a moment",
+  later: "Later",
   editHint: "Alt+drag to duplicate · hold Ctrl while dragging to skip snapping",
 };
 

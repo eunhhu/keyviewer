@@ -15,6 +15,7 @@ import { loadAnchor } from "../lib/persist";
 import { makeKey, pruneGroups, uid, type KeyDef, type KeyStyle } from "../lib/schema";
 import { guessLayout } from "../lib/autolayout";
 import { pasteClip, takeClip, type Clip } from "../lib/clip";
+import { appVersion, findUpdate, type Update } from "../lib/updater";
 import { createAppStore } from "../lib/store";
 import { setLang, t } from "../lib/i18n";
 import type { OverlayAction } from "../overlay/Overlay";
@@ -255,6 +256,40 @@ export default function Editor() {
     );
   };
 
+  // ── updates ──
+  const [update, setUpdate] = createSignal<Update | null>(null);
+  const [updating, setUpdating] = createSignal<number | null | false>(false);
+  const [version, setVersion] = createSignal("");
+  const checkUpdates = async (manual: boolean) => {
+    try {
+      const u = await findUpdate();
+      setUpdate(u);
+      if (manual && !u) toast(t("upToDate"));
+    } catch (err) {
+      console.warn("update check failed", err);
+      if (manual) toast(t("updateCheckFailed"));
+    }
+  };
+  const installUpdate = async () => {
+    const u = update();
+    if (!u || updating() !== false) return;
+    store.flush();
+    setUpdating(0);
+    try {
+      await u.install((p) => setUpdating(p));
+    } catch (err) {
+      console.warn("update failed", err);
+      setUpdating(false);
+      toast(t("updateFailed"));
+    }
+  };
+  onMount(() => {
+    appVersion().then(setVersion, () => {});
+    // quietly, a moment after start-up; offline or rate-limited simply means "no update"
+    const timer = setTimeout(() => checkUpdates(false), 2500);
+    onCleanup(() => clearTimeout(timer));
+  });
+
   const toggleOverlay = async () => {
     try {
       if (overlayOn()) {
@@ -376,6 +411,8 @@ export default function Editor() {
     copySelected,
     cutSelected,
     paste,
+    version,
+    checkUpdates: () => checkUpdates(true),
   };
 
   return (
@@ -384,6 +421,29 @@ export default function Editor() {
         <LeftPanel />
         <Canvas onAddMouse={(code) => addKeyFromCode(code)} />
         <RightPanel />
+        <Show when={update()}>
+          {(u) => (
+            <div class="update-pill" role="status">
+              <span class="update-dot" />
+              <span>{t("updateAvailable").replace("{v}", u().version)}</span>
+              <Show
+                when={updating() === false}
+                fallback={
+                  <span class="update-progress">
+                    {t("updating")} {updating() === null ? "" : `${Math.round((updating() as number) * 100)}%`}
+                  </span>
+                }
+              >
+                <button class="btn primary" onClick={installUpdate}>
+                  {t("updateNow")}
+                </button>
+                <button class="icon-btn" title={t("later")} onClick={() => setUpdate(null)}>
+                  ✕
+                </button>
+              </Show>
+            </div>
+          )}
+        </Show>
         <div class="toasts">
           <For each={toasts()}>
             {(tt) => (

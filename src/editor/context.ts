@@ -32,6 +32,9 @@ export interface EditorCtx {
   copySelected: () => void;
   cutSelected: () => void;
   paste: () => void;
+  /** app version, "dev" in the browser preview */
+  version: Accessor<string>;
+  checkUpdates: () => Promise<void>;
 }
 
 export const EditorContext = createContext<EditorCtx>();
