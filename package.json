@@ -1,6 +1,6 @@
 {
   "name": "keyviewer",
-  "version": "1.0.2",
+  "version": "2.0.0",
   "description": "Keystroke overlay with rain, press effects and a visual editor",
   "type": "module",
   "scripts": {
