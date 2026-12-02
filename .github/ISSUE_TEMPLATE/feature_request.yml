@@ -1,0 +1,16 @@
+name: Feature request
+description: An idea, a new effect, theme or layout
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: Describe the idea and what it would help you do.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Examples
+      description: Screenshots, videos or other key viewers that do something similar.
